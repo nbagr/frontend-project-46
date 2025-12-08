@@ -7,16 +7,8 @@
   "scripts": {
     "test": "npx jest"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nbagr/frontend-project-46.git"
-  },
-  "author": "",
+  "author": "nbagr",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/nbagr/frontend-project-46/issues"
-  },
-  "homepage": "https://github.com/nbagr/frontend-project-46#readme",
   "bin": {
     "gendiff": "bin/gendiff.js"
   },
@@ -26,10 +18,11 @@
     "lodash": "^4.17.21"
   },
   "devDependencies": {
-    "@jest/globals": "^29.5.0",
-    "eslint": "^8.40.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.27.5",
-    "jest": "^29.5.0"
+    "@eslint/create-config": "^1.11.0",
+    "@eslint/js": "^9.39.1",
+    "@stylistic/eslint-plugin": "^5.6.1",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "jest": "^29.7.0"
   }
 }
