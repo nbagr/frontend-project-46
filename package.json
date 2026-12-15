@@ -8,7 +8,9 @@
   "license": "ISC",
   "scripts": {
     "test": "vitest",
-    "coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "lint": "oxlint && oxfmt --check",
+    "lint:fix": "oxfmt && oxlint --fix"
   },
   "bin": {
     "gendiff": "bin/gendiff.js"

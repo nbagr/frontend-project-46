@@ -1,5 +1,5 @@
-const isObject = (element) =>
-  typeof element === "object" && !Array.isArray(element) && element !== null;
+const isPlainObject = (value) =>
+  typeof value === "object" && !Array.isArray(value) && value !== null;
 
 const getDifference = (data1, data2) => {
   const keys1 = Object.keys(data1);
@@ -8,38 +8,26 @@ const getDifference = (data1, data2) => {
   const keys = [...new Set([...keys1, ...keys2])].toSorted();
 
   return keys.map((key) => {
+    const value1 = data1[key];
+    const value2 = data2[key];
+
     if (!Object.hasOwn(data1, key)) {
-      return {
-        type: "added",
-        key,
-        value: data2[key],
-      };
-    } else if (!Object.hasOwn(data2, key)) {
-      return {
-        type: "removed",
-        key,
-        value: data1[key],
-      };
-    } else if (isObject(data1[key]) && isObject(data2[key])) {
-      return {
-        type: "nested",
-        key,
-        children: getDifference(data1[key], data2[key]),
-      };
-    } else if (data1[key] === data2[key]) {
-      return {
-        type: "unchanged",
-        key,
-        value: data1[key],
-      };
-    } else {
-      return {
-        type: "changed",
-        key,
-        oldValue: data1[key],
-        newValue: data2[key],
-      };
+      return { type: "added", key, value: value2 };
     }
+
+    if (!Object.hasOwn(data2, key)) {
+      return { type: "removed", key, value: value1 };
+    }
+
+    if (isPlainObject(value1) && isPlainObject(value2)) {
+      return { type: "nested", key, children: getDifference(value1, value2) };
+    }
+
+    if (value1 === value2) {
+      return { type: "unchanged", key, value: value1 };
+    }
+
+    return { type: "changed", key, oldValue: value1, newValue: value2 };
   });
 };
 

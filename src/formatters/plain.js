@@ -1,50 +1,47 @@
-const getPath = (nodeNames) => nodeNames.flat().join(".");
+const formatValue = (value) => {
+  if (value === null) {
+    return "null";
+  }
 
-const getFormattedValue = (value) => {
   switch (typeof value) {
-    case "object": {
-      return !value ? "null" : "[complex value]";
-    }
-    case "string": {
+    case "object":
+      return "[complex value]";
+    case "string":
       return `'${value}'`;
-    }
-    default: {
-      return `${value}`;
-    }
+    default:
+      return String(value);
   }
 };
 
-export function makePlainDiff(tree) {
-  const iter = (node, path) =>
-    node.map((child) => {
-      const currentPath = getPath([path, child.key]);
-      switch (child.type) {
+const joinPath = (parent, key) => (parent ? `${parent}.${key}` : key);
+
+const makePlain = (tree) => {
+  const iter = (nodes, parentPath) =>
+    nodes.flatMap((node) => {
+      const path = joinPath(parentPath, node.key);
+
+      switch (node.type) {
         case "nested": {
-          return iter(child.children, currentPath);
+          return iter(node.children, path);
         }
         case "added": {
-          return `Property '${currentPath}' was added with value: ${getFormattedValue(child.value)}`;
+          return `Property '${path}' was added with value: ${formatValue(node.value)}`;
         }
         case "removed": {
-          return `Property '${currentPath}' was removed`;
+          return `Property '${path}' was removed`;
         }
         case "changed": {
-          return `Property '${currentPath}' was updated. From ${getFormattedValue(child.oldValue)} to ${getFormattedValue(child.newValue)}`;
+          return `Property '${path}' was updated. From ${formatValue(node.oldValue)} to ${formatValue(node.newValue)}`;
         }
         case "unchanged": {
-          return null;
+          return [];
         }
         default: {
-          throw Error("Uncorrect data");
+          throw new Error(`Unknown node type: ${node.type}`);
         }
       }
     });
-  return iter(tree, []);
-}
+  return iter(tree, "").join("\n");
+};
 
-export default function makePlain(data) {
-  return makePlainDiff(data)
-    .flat(Infinity)
-    .filter((el) => el)
-    .join("\n");
-}
+export default makePlain;

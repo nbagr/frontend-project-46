@@ -23,7 +23,7 @@ test:
 	npm test
 
 test-coverage:
-	npm run coverage
+	npm test -- --coverage
 
 lint:
 	npx oxlint && npx oxfmt --check
