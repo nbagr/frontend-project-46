@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "node",
+    "vitest",
+  ],
+  "categories": {
+    "correctness": "error",
+    "restriction": "error"
+  },
+  "rules": {
+    "import/no-default-export": 0,
+    "import/no-relative-parent-imports": 0,
+    "unicorn/no-anonymous-default-export": 0,
+    "no-console": 0
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/coverage/**",
+  ]
+}

@@ -1,4 +1,4 @@
-const result = `{
+export default `{
     common: {
       + follow: false
         setting1: Value 1
@@ -41,6 +41,4 @@ const result = `{
         }
         fee: 100500
     }
-}`
-
-export default result
+}`;

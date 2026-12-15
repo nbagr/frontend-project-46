@@ -1,11 +1,7 @@
 ### Hexlet tests and linter status:
 [![Actions Status](https://github.com/nbagr/frontend-project-46/workflows/hexlet-check/badge.svg)](https://github.com/nbagr/frontend-project-46/actions)
 
-[![Node CI](https://github.com/nbagr/frontend-project-46/workflows/Node-CI/badge.svg)](https://github.com/nbagr/frontend-project-46/actions)
-
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=nbagr_frontend-project-46&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=nbagr_frontend-project-46)
-
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=nbagr_frontend-project-46&metric=coverage)](https://sonarcloud.io/summary/new_code?id=nbagr_frontend-project-46)
+[![Check](https://github.com/nbagr/frontend-project-46/actions/workflows/check.yml/badge.svg)](https://github.com/nbagr/frontend-project-46/actions/workflows/check.yml)
 
 # Вычислитель различий
 

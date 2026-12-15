@@ -1,9 +1,9 @@
-import yaml from 'js-yaml'
+import { load } from "js-yaml";
 
-const parse = {
+const parser = {
   json: JSON.parse,
-  yaml: yaml.load,
-  yml: yaml.load,
-}
+  yaml: load,
+  yml: load,
+};
 
-export default (data, format) => parse[format](data)
+export default (data, format) => parser[format](data);
